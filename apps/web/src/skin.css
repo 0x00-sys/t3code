@@ -1,0 +1,377 @@
+/* A calm, terminal-flavoured skin for T3 Code, in the spirit of opencode:
+ * one monospace face everywhere, flat surfaces, hairline borders, tight
+ * corners, no glass and no shadows, and a single warm accent.
+ *
+ * Kept in one file, imported right after index.css, so a rebase onto a new
+ * T3 Code release rarely conflicts. Token blocks match the specificity of the
+ * ones they replace, so a theme picked in Settings -> Appearance still wins.
+ */
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/ibm-plex-mono-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------- tokens */
+
+:root {
+  /* Stacks are mirrored in appearanceFonts.ts, which applies them at runtime. */
+  --font-sans:
+    "IBM Plex Mono", "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-mono:
+    "IBM Plex Mono", "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* The one accent: the bar on your messages, focus, the prompt caret. */
+  --skin-accent: #3b7dd8;
+  --skin-panel: #f8f7f7;
+  --skin-element: #f1f0f0;
+
+  /* One corner for everything. 0 is fully square; raise it to soften. */
+  --skin-radius: 2px;
+  --radius: var(--skin-radius);
+  --control-radius: var(--skin-radius);
+  --glass-opacity: 100%;
+  --glass-blur: 0px;
+
+  --background: #fdfcfc;
+  --foreground: #211e1e;
+  --card: #ffffff;
+  --card-foreground: #211e1e;
+  --popover: #ffffff;
+  --popover-foreground: #211e1e;
+  --primary: #211e1e;
+  --primary-foreground: #fdfcfc;
+  --ring: var(--skin-accent);
+  --secondary: var(--skin-element);
+  --secondary-foreground: #211e1e;
+  --muted: var(--skin-panel);
+  --muted-foreground: #6f6a6a;
+  --accent: var(--skin-element);
+  --accent-foreground: #211e1e;
+  --message-surface: var(--skin-panel);
+  --message-foreground: #211e1e;
+  --border: #e6e3e3;
+  --input: #d4d0d0;
+
+  --error: #d1383d;
+  --error-foreground: #b72b30;
+  --tool-error-icon: #d1383d;
+  --destructive: #d1383d;
+  --destructive-foreground: #b72b30;
+  --success: #3d9a57;
+  --success-foreground: #2c7c43;
+  --warning: #d68c27;
+  --warning-foreground: #9a6212;
+  --info: #3b7dd8;
+  --info-foreground: #2f68b8;
+  --update: #3b7dd8;
+  --update-foreground: #2f68b8;
+
+  --sidebar: var(--skin-panel);
+  --sidebar-control-surface: var(--skin-element);
+  --sidebar-row-hover: #f1f0f0;
+  --sidebar-row-active: #e9e6e6;
+  --sidebar-row-selected: #edeaea;
+  --sidebar-border: #e6e3e3;
+
+  --code-background: var(--skin-panel);
+  --terminal-cursor: var(--skin-accent);
+  --terminal-selection-background: rgb(59 125 216 / 22%);
+}
+
+:root.dark {
+  --skin-accent: #fab283;
+  --skin-panel: #141414;
+  --skin-element: #1e1e1e;
+
+  --background: #0a0a0a;
+  --surface-raised: #141414;
+  --foreground: #eeeeee;
+  --card: #141414;
+  --card-foreground: #eeeeee;
+  --popover: #171717;
+  --popover-foreground: #eeeeee;
+  --primary: #fab283;
+  --primary-foreground: #0a0a0a;
+  --secondary: var(--skin-element);
+  --secondary-foreground: #eeeeee;
+  --muted: var(--skin-panel);
+  --muted-foreground: #8a8a8a;
+  --accent: var(--skin-element);
+  --accent-foreground: #eeeeee;
+  --message-surface: var(--skin-panel);
+  --message-foreground: #eeeeee;
+  --border: #262626;
+  --input: #3c3c3c;
+
+  --error: #e06c75;
+  --error-foreground: #e06c75;
+  --tool-error-icon: #e06c75;
+  --destructive: #c9505a;
+  --destructive-foreground: #e06c75;
+  --success: #7fd88f;
+  --success-foreground: #7fd88f;
+  --warning: #f5a742;
+  --warning-foreground: #f5a742;
+  --info: #5c9cf5;
+  --info-foreground: #5c9cf5;
+  --update: #5c9cf5;
+  --update-foreground: #5c9cf5;
+
+  --sidebar: #0a0a0a;
+  --sidebar-control-surface: var(--skin-panel);
+  --sidebar-row-hover: #141414;
+  --sidebar-row-active: #1e1e1e;
+  --sidebar-row-selected: #1a1a1a;
+  --sidebar-border: #262626;
+  --sidebar-stage-fade: #0a0a0a;
+
+  --code-background: var(--skin-panel);
+  --terminal-selection-background: rgb(250 178 131 / 25%);
+}
+
+[data-app-sidebar] {
+  --background: #f8f7f7;
+  --foreground: #211e1e;
+  --card: #ffffff;
+  --card-foreground: #211e1e;
+  --accent: #f1f0f0;
+  --accent-foreground: #211e1e;
+  --muted: #f1f0f0;
+  --muted-foreground: #6f6a6a;
+  --border: #e6e3e3;
+  --input: #d4d0d0;
+  --sidebar: #f8f7f7;
+  --sidebar-foreground: #211e1e;
+  --sidebar-muted-foreground: #6f6a6a;
+  --sidebar-control-surface: #f1f0f0;
+  --sidebar-row-hover: #f1f0f0;
+  --sidebar-row-active: #e9e6e6;
+  --sidebar-row-selected: #edeaea;
+  --sidebar-border: #e6e3e3;
+}
+
+.dark [data-app-sidebar] {
+  --background: #0a0a0a;
+  --foreground: #eeeeee;
+  --card: #0a0a0a;
+  --card-foreground: #eeeeee;
+  --accent: #1e1e1e;
+  --accent-foreground: #eeeeee;
+  --muted: #141414;
+  --muted-foreground: #8a8a8a;
+  --border: #262626;
+  --input: #3c3c3c;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #eeeeee;
+  --sidebar-muted-foreground: #8a8a8a;
+  --sidebar-control-surface: #141414;
+  --sidebar-row-hover: #141414;
+  --sidebar-row-active: #1e1e1e;
+  --sidebar-row-selected: #1a1a1a;
+  --sidebar-border: #262626;
+  --sidebar-stage-fade: #0a0a0a;
+  --secondary-label: #808080;
+}
+
+/* ------------------------------------------------------------------ chrome */
+
+::selection {
+  background: color-mix(in srgb, var(--skin-accent) 30%, transparent);
+}
+
+/* Light rows carry an inset ring upstream; here the tone step is enough. */
+[data-sidebar-row] {
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Flat buttons: no bevel, no drop shadow. */
+[data-slot="button"] {
+  box-shadow: none;
+  font-weight: 500;
+}
+
+[data-slot="button"]::before {
+  box-shadow: none !important;
+}
+
+:is([data-slot="input-control"], [data-slot="textarea-control"], [data-slot="select-trigger"]) {
+  box-shadow: none;
+}
+
+:is([data-slot="input-control"], [data-slot="textarea-control"])::before {
+  box-shadow: none !important;
+}
+
+:is([data-slot="input-control"], [data-slot="textarea-control"]):focus-within {
+  border-color: var(--skin-accent);
+}
+
+/* Floating surfaces are solid panels with a hairline, not frosted glass. */
+:is(
+  [data-slot="menu-popup"],
+  [data-slot="popover-popup"],
+  [data-slot="select-popup"],
+  [data-slot="combobox-popup"],
+  [data-slot="preview-card-popup"],
+  [data-slot="toast-popup"],
+  [data-slot="dialog-popup"],
+  [data-slot="command-dialog-popup"],
+  [data-slot="sheet-popup"],
+  [data-slot="tooltip-popup"]
+) {
+  border: 1px solid var(--input);
+  background: var(--popover);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 35%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-slot="kbd"] {
+  border: 1px solid var(--input);
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------- composer */
+
+[data-slot="composer-shell"] {
+  --chat-composer-glass-surface: var(--card);
+  --chat-composer-outline: var(--input);
+  --chat-composer-contrast-outline: var(--input);
+  --chat-composer-highlight: transparent;
+}
+
+[data-slot="composer-shell"]::before,
+[data-chat-composer-main-surface="true"],
+[data-chat-composer-surface="true"] {
+  border-radius: var(--radius);
+}
+
+[data-chat-composer-main-surface="true"] {
+  box-shadow: none;
+}
+
+[data-slot="composer-shell"]:focus-within {
+  --chat-composer-contrast-outline: var(--skin-accent);
+}
+
+/* ---------------------------------------------------------------- messages */
+
+/* Your turns are a panel with an accent bar down the side, like the TUI. */
+[data-user-message-bubble].bg-message {
+  border-radius: 2px;
+  border-inline-start: 2px solid var(--skin-accent);
+}
+
+.chat-markdown :is(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Headings keep their markdown marker, dimmed. */
+.chat-markdown h1::before {
+  content: "# ";
+  color: var(--skin-accent);
+}
+
+.chat-markdown h2::before {
+  content: "## ";
+  color: var(--skin-accent);
+}
+
+.chat-markdown h3::before {
+  content: "### ";
+  color: var(--contrast-muted-foreground, var(--muted-foreground));
+}
+
+.chat-markdown strong {
+  font-weight: 600;
+}
+
+.chat-markdown blockquote {
+  border-inline-start: 2px solid var(--input);
+}
+
+.chat-markdown :not(pre) > code {
+  border-radius: 2px;
+  background: var(--skin-element);
+  color: var(--skin-accent);
+}
+
+:is(.chat-markdown, .composer-tiptap) .chat-markdown-codeblock {
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--code-background);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------- boxy */
+
+/* Everything is a box. Upstream rounds through many fixed utilities
+   (rounded-2xl, rounded-full pills), so one rule squares them all. Truly
+   circular things (spinners, status dots, avatars) keep rounded-full, except
+   the controls named below. */
+*:not(.rounded-full),
+*:not(.rounded-full)::before,
+*:not(.rounded-full)::after {
+  border-radius: var(--skin-radius) !important;
+}
+
+:is(
+  [data-slot="button"],
+  [data-slot="inline-button"],
+  [data-slot="badge"],
+  [data-slot="toggle"],
+  [data-slot="switch"],
+  [data-slot="switch-thumb"],
+  [data-slot="scroll-area-thumb"],
+  [data-composer-context-control],
+  [data-user-message-bubble]
+),
+:is(
+  [data-slot="button"],
+  [data-slot="inline-button"],
+  [data-slot="badge"],
+  [data-slot="toggle"]
+)::before {
+  border-radius: var(--skin-radius) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0 !important;
+}
